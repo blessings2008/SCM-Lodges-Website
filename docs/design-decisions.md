@@ -2,27 +2,34 @@
 
 This log records decisions that affect the website's visual identity and user experience.
 
-## Current principles
+## Approved visual direction
 
-- Mobile-first and responsive across small phones, tablets and desktops.
-- Clear navigation and prominent contact/enquiry paths.
-- Strong, authentic property photography once supplied.
-- Accessible colour contrast, keyboard navigation and readable typography.
-- Fast-loading pages and appropriately sized images.
-- Avoid unnecessary animation and visual clutter.
+- **Direction:** Boutique Nature.
+- **Palette:** Forest green, warm cream and restrained natural tones.
+- **Typography:** Elegant editorial serif for prominent headings, paired with a clean sans-serif for navigation and body copy.
+- **Hero composition:** Welcoming headline and supporting message centred in the hero, with a clear enquiry action directly below.
+- **Mood:** Peaceful, welcoming, premium and relaxed.
+- **Distinctiveness:** This identity must remain visually distinct from the Malabi Exclusive Lodge website.
 
-## Awaiting client/design review
+## Implementation notes
 
-- [ ] Preferred visual direction
-- [ ] Brand colours
-- [ ] Typography
-- [ ] Homepage content priorities
-- [ ] Navigation and page list
-- [ ] Photography style
-- [ ] Primary enquiry/booking call to action
+- The current hero uses CSS illustration/colour layers as a temporary visual stand-in. Replace with authentic SCM property photography once supplied and approved.
+- Accommodation, facilities, policies, contact details and booking functionality must only be published after SCM confirms them.
+- The enquiry action is a visual placeholder until the preferred contact channel and details are confirmed.
+- Keep the experience responsive, accessible and lightweight.
+
+## Still to confirm with SCM
+
+- [ ] Official logo and brand assets
+- [ ] Approved property photography
+- [ ] Accommodation categories, descriptions and rates
+- [ ] Facilities and services
+- [ ] Contact details and enquiry destination
+- [ ] Booking requirements and policies
+- [ ] Final navigation/page list
 
 ## Decision log
 
 | Date | Decision | Reason | Approved by |
 |---|---|---|---|
-| Pending | No final visual direction selected | Awaiting discovery and client input | Pending |
+| 2026-12-15 | Boutique Nature with centred welcome message | Calm, welcoming visual identity distinct from Malabi | Bless |

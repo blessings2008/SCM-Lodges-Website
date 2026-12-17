@@ -2,7 +2,11 @@
 
 This log records decisions that affect the website's visual identity and user experience.
 
-## Approved visual direction
+## Approved visual direction (updated 2026-12-17)
+
+Supersedes the palette and type below: "Stay where it's calm" concept. Deep teal, apricot and sand; photo-led centred hero, overlapping enquiry bar, staggered rooms, sunset closing band. Current images are AI-generated placeholders and must be replaced with SCM photography before launch.
+
+## Earlier direction (2026-12-15)
 
 - **Direction:** Boutique Nature.
 - **Palette:** Forest green, warm cream and restrained natural tones.
@@ -33,3 +37,4 @@ This log records decisions that affect the website's visual identity and user ex
 | Date | Decision | Reason | Approved by |
 |---|---|---|---|
 | 2026-12-15 | Boutique Nature with centred welcome message | Calm, welcoming visual identity distinct from Malabi | Bless |
+| 2026-12-17 | "Stay where it's calm" concept: teal and apricot, photo-led | Chosen over the earlier concepts | Bless |

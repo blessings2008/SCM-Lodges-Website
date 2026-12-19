@@ -9,10 +9,16 @@ const navigation = [
   { label: "Enquire", href: "#enquire" },
 ];
 
-const rooms = [
-  { name: "Room One", image: "images/room-one.jpg", alt: "Bedroom opening onto a garden at sunset" },
-  { name: "Room Two", image: "images/room-two.jpg", alt: "Canopy bed beside tall garden windows" },
-  { name: "Room Three", image: "images/room-three.jpg", alt: "Garden plunge pool under an evening sky" },
+const facts = [
+  { title: "Breakfast included", text: "A free English breakfast is served every morning from 7:30 to 10:00." },
+  { title: "Free secure parking", text: "Covered, secured parking on site for guests." },
+  { title: "Free Wi-Fi", text: "Wi-Fi in the rooms and public areas at no extra charge." },
+  { title: "Easy arrival", text: "Check in from 7:00. Check out by 10:00. The front desk is open until 22:00." },
+];
+
+const roomPhotos = [
+  { image: "images/room-one.jpg", alt: "Illustrative bedroom photo" },
+  { image: "images/room-two.jpg", alt: "Illustrative bedroom photo" },
 ];
 
 export default function App() {
@@ -35,7 +41,7 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home">SCM Lodges</a>
+        <a className="brand" href="#home">SCM Lodges <span>&amp; Apartments</span></a>
         <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
           <span /><span /><span />
@@ -68,12 +74,25 @@ export default function App() {
           <p className="notice" role="status">{notice}</p>
         </form>
 
-        <section className="rooms" id="rooms" aria-label="Rooms">
-          {rooms.map((room) => (
-            <figure key={room.name}>
-              <img src={room.image} alt={room.alt} loading="lazy" />
-              <figcaption>{room.name}</figcaption>
+        <section className="rooms" id="rooms" aria-labelledby="rooms-title">
+          <div className="room-copy">
+            <h2 id="rooms-title">Double Room</h2>
+            <p>Nine rooms, each with a double bed for two guests and a private bathroom. Quiet, clean and easy to settle into.</p>
+            <p className="address">Area 10/23B, Lilongwe, Malawi</p>
+          </div>
+          {roomPhotos.map((photo) => (
+            <figure key={photo.image}>
+              <img src={photo.image} alt={photo.alt} loading="lazy" />
             </figure>
+          ))}
+        </section>
+
+        <section className="facts" aria-label="Good to know">
+          {facts.map((fact) => (
+            <div key={fact.title}>
+              <h3>{fact.title}</h3>
+              <p>{fact.text}</p>
+            </div>
           ))}
         </section>
 
@@ -83,8 +102,8 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <span>SCM Lodges</span>
-        <span>Images are illustrative, not of the property.</span>
+        <span>SCM Lodges &amp; Apartments, Lilongwe</span>
+        <span>Images are illustrative, not photos of the property.</span>
         <span>Website by Tambala Technologies</span>
       </footer>
     </>

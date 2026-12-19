@@ -49,3 +49,15 @@ For every room category:
 - [ ] Preferred visual references
 
 **Important:** Do not publish unverified claims, placeholder rates, stock images presented as the property, or testimonials that SCM has not approved.
+
+## Details taken from the Hotels.com listing (2026-12-19)
+
+Unconfirmed by SCM. SCM must verify before launch.
+
+- Name: SCM Lodges & Apartments, Area 10/23B, Lilongwe
+- 9 rooms, one type: Double Room, double bed, sleeps 2, private bathroom
+- Free English breakfast 7:30 to 10:00, free secure covered parking, free Wi-Fi
+- Check-in from 7:00, check-out 10:00, front desk 7:00 to 22:00
+- No pets, no lift, guests 18 and over
+- No phone, email or website listed: still needed from SCM
+- Photos supplied by SCM will replace the illustrative placeholders

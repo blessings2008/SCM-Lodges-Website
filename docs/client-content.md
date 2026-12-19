@@ -61,3 +61,10 @@ Unconfirmed by SCM. SCM must verify before launch.
 - No pets, no lift, guests 18 and over
 - No phone, email or website listed: still needed from SCM
 - Photos supplied by SCM will replace the illustrative placeholders
+
+## Contact details from SCM letterhead (2026-12-19)
+
+- Address: Plot No. 10/23, Area 10, Lilongwe (the Hotels.com listing says 10/23B: confirm which is correct)
+- Email: scmlodges@gmail.com (enquiries), smsammal@gmail.com (not published on the site)
+- Phones: 0888837544, 0999837544, 0997437343 (one letterhead copy shows 088837544, treated as a typo)
+- Logo supplied as a Word document image (480x500 JPEG): ask for a high-resolution or vector version

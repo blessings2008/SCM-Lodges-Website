@@ -1,12 +1,19 @@
 import { useState, type FormEvent } from "react";
 
-// Set once SCM confirms where enquiries should go.
-const ENQUIRY_EMAIL = "";
+// Enquiries open the guest's email app addressed to SCM.
+const ENQUIRY_EMAIL = "scmlodges@gmail.com";
 
 const navigation = [
   { label: "Home", href: "#home" },
   { label: "Rooms", href: "#rooms" },
   { label: "Enquire", href: "#enquire" },
+  { label: "Contact", href: "#contact" },
+];
+
+const phones = [
+  { shown: "0888 837 544", tel: "+265888837544" },
+  { shown: "0999 837 544", tel: "+265999837544" },
+  { shown: "0997 437 343", tel: "+265997437343" },
 ];
 
 const facts = [
@@ -31,9 +38,10 @@ export default function App() {
   function enquire(event: FormEvent) {
     event.preventDefault();
     if (!ENQUIRY_EMAIL) {
-      setNotice("Enquiries will open once SCM Lodges confirms its contact details.");
+      setNotice("Please call or email SCM Lodges using the contact details below.");
       return;
     }
+    setNotice("Your email app should open with your enquiry ready to send.");
     const body = `Arrive: ${arrive}\nLeave: ${leave}\nGuests: ${guests}`;
     window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent("Stay enquiry")}&body=${encodeURIComponent(body)}`;
   }
@@ -41,7 +49,7 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home">SCM Lodges <span>&amp; Apartments</span></a>
+        <a className="brand" href="#home"><img src="images/logo.png" alt="" width="56" height="56" /><span>SCM Lodges <small>&amp; Apartments</small></span></a>
         <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
           <span /><span /><span />
@@ -78,7 +86,7 @@ export default function App() {
           <div className="room-copy">
             <h2 id="rooms-title">Double Room</h2>
             <p>Nine rooms, each with a double bed for two guests and a private bathroom. Quiet, clean and easy to settle into.</p>
-            <p className="address">Area 10/23B, Lilongwe, Malawi</p>
+            <p className="address">Area 10, Lilongwe, Malawi</p>
           </div>
           {roomPhotos.map((photo) => (
             <figure key={photo.image}>
@@ -94,6 +102,17 @@ export default function App() {
               <p>{fact.text}</p>
             </div>
           ))}
+        </section>
+
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Get in touch</h2>
+          <p className="address">Plot No. 10/23, Area 10, Lilongwe, Malawi</p>
+          <ul>
+            {phones.map((phone) => (
+              <li key={phone.tel}><a href={`tel:${phone.tel}`}>{phone.shown}</a></li>
+            ))}
+          </ul>
+          <p><a href={`mailto:${ENQUIRY_EMAIL}`}>{ENQUIRY_EMAIL}</a></p>
         </section>
 
         <section className="closing">

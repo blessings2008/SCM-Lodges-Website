@@ -38,3 +38,6 @@ Supersedes the palette and type below: "Stay where it's calm" concept. Deep teal
 |---|---|---|---|
 | 2026-12-15 | Boutique Nature with centred welcome message | Calm, welcoming visual identity distinct from Malabi | Bless |
 | 2026-12-17 | "Stay where it's calm" concept: teal and apricot, photo-led | Chosen over the earlier concepts | Bless |
+| 2026-12-19 | Brand colours changed to white and green taken from the SCM logo (green about #558E53) | Client logo and brand are white and green | Bless |
+
+Palette now: white, brand green, deep green #17391F, button green #2F6B3A.

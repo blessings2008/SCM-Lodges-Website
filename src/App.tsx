@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 // Enquiries open the guest's email app addressed to SCM.
 const ENQUIRY_EMAIL = "scmlodges@gmail.com";
@@ -8,6 +8,13 @@ const navigation = [
   { label: "Rooms", href: "#rooms" },
   { label: "Enquire", href: "#enquire" },
   { label: "Contact", href: "#contact" },
+];
+
+const slides = [
+  { image: "images/hero.jpg", alt: "Illustrative garden courtyard at dusk" },
+  { image: "images/room-one.jpg", alt: "Illustrative bedroom opening onto a garden" },
+  { image: "images/sunset.jpg", alt: "Illustrative sunset over hills" },
+  { image: "images/room-two.jpg", alt: "Illustrative bedroom with tall windows" },
 ];
 
 const phones = [
@@ -34,6 +41,27 @@ export default function App() {
   const [leave, setLeave] = useState("");
   const [guests, setGuests] = useState("2");
   const [notice, setNotice] = useState("");
+  const [slide, setSlide] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || held) return;
+    const timer = window.setInterval(() => setSlide((n) => (n + 1) % slides.length), 5500);
+    return () => window.clearInterval(timer);
+  }, [playing, held]);
+
+  const [touchX, setTouchX] = useState<number | null>(null);
+  const swipe = (x: number) => {
+    if (touchX !== null && Math.abs(x - touchX) > 40) go(slide + (x < touchX ? 1 : -1));
+    setTouchX(null);
+  };
+
+  const go = (n: number) => setSlide((n + slides.length) % slides.length);
 
   function enquire(event: FormEvent) {
     event.preventDefault();
@@ -62,10 +90,37 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero" id="home">
+        <section className="hero" id="home" aria-roledescription="carousel" aria-label="Photos of SCM Lodges"
+          onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}
+          onTouchStart={(e) => setTouchX(e.touches[0].clientX)} onTouchEnd={(e) => swipe(e.changedTouches[0].clientX)}>
+          <div className="slides" style={{ transform: `translateX(-${slide * 100}%)` }}>
+            {slides.map((item, i) => (
+              <img key={item.image} src={item.image} alt={item.alt} aria-hidden={i !== slide}
+                loading={i === 0 ? "eager" : "lazy"} />
+            ))}
+          </div>
           <div className="hero-content">
             <h1>Stay where it’s calm</h1>
             <a className="button" href="#enquire">Enquire Now</a>
+          </div>
+          <button type="button" className="slide-arrow prev" aria-label="Previous photo" onClick={() => go(slide - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" className="slide-arrow next" aria-label="Next photo" onClick={() => go(slide + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+          <div className="slide-controls">
+            {slides.map((item, i) => (
+              <button key={item.image} type="button" className={i === slide ? "dot active" : "dot"}
+                aria-label={`Show photo ${i + 1} of ${slides.length}`} aria-current={i === slide} onClick={() => go(i)} />
+            ))}
+            <button type="button" className="pause" aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+              onClick={() => setPlaying(!playing)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {playing ? <path d="M8 5v14M16 5v14" /> : <path d="M8 5l11 7-11 7z" />}
+              </svg>
+            </button>
           </div>
         </section>
 
